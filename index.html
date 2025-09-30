@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Theme Customizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      transition: background 0.3s, color 0.3s;
+      margin: 20px;
+    }
+    .dark-mode {
+      background: #222;
+      color: #eee;
+    }
+    .light-mode {
+      background: #fff;
+      color: #000;
+    }
+    button, select {
+      padding: 8px 12px;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+    .content-box {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎨 Theme Customizer</h2>
+  <button id="themeToggle">Toggle Dark/Light</button>
+
+  <br>
+  <label for="fontSize">Preview Font Size: </label>
+  <select id="fontSize">
+    <option value="16px">Small</option>
+    <option value="20px">Medium</option>
+    <option value="24px">Large</option>
+  </select>
+
+  <div class="content-box">
+    <p class="text">This is sample content 1.</p>
+  </div>
+  <div class="content-box">
+    <p class="text">This is sample content 2.</p>
+  </div>
+  <div class="content-box">
+    <p class="text">This is sample content 3.</p>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle"); // getElementById
+    const body = document.querySelector("body"); // querySelector
+    const texts = document.querySelectorAll(".text"); // querySelectorAll
+    const fontSizeSelect = document.getElementById("fontSize");
+
+    // Apply theme from LocalStorage
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        body.classList.add("dark-mode");
+        body.classList.remove("light-mode");
+      } else {
+        body.classList.add("light-mode");
+        body.classList.remove("dark-mode");
+      }
+    }
+
+    // Toggle theme
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = body.classList.contains("dark-mode") ? "dark" : "light";
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+      applyTheme(newTheme);
+      localStorage.setItem("theme", newTheme); // permanent save
+    });
+
+    // Apply preview font size from SessionStorage
+    function applyFontSize(size) {
+      texts.forEach(el => {
+        el.style.fontSize = size;
+      });
+    }
+
+    // Save preview font size (Session only)
+    fontSizeSelect.addEventListener("change", () => {
+      const size = fontSizeSelect.value;
+      sessionStorage.setItem("fontSize", size);
+      applyFontSize(size);
+    });
+
+    // On load → restore settings
+    window.addEventListener("load", () => {
+      // Theme
+      const savedTheme = localStorage.getItem("theme") || "light";
+      applyTheme(savedTheme);
+
+      // Font size preview
+      const savedSize = sessionStorage.getItem("fontSize") || "16px";
+      fontSizeSelect.value = savedSize;
+      applyFontSize(savedSize);
+    });
+  </script>
+</body>
+</html>
